@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrace — Understand and reduce your footprint</title>
+    <meta name="description" content="EcoTrace is a personal climate companion: log everyday activities, see a precise breakdown of your emissions, and get personalized guidance.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (min-width: 769px) {
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="glass-header" style="padding: 1rem 0;">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 w-full">
+            <a href="index.html" class="flex items-center gap-2 font-bold text-xl text-fg">
+                <span class="icon-box icon-box-small" aria-hidden="true" style="background: var(--gradient-text); color: #000; border: none;">
+                    <i data-lucide="leaf" style="width: 18px; height: 18px;"></i>
+                </span>
+                EcoTrace
+            </a>
+            <nav class="flex items-center gap-6">
+                <a class="text-sm font-medium text-fg-muted hover:text-fg transition-colors" href="methodology.html">Methodology</a>
+                <a class="text-sm font-medium text-fg-muted hover:text-fg transition-colors" href="about.html">About</a>
+            </nav>
+            <div class="flex items-center">
+                <a href="app.html" class="btn-primary btn-sm">Open App</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- Hero Section -->
+        <section class="bg-grid border-b" style="padding: 6rem 1rem;">
+            <div class="mx-auto max-w-4xl text-center animate-fade-in flex-col items-center">
+                <span class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium mb-6" style="border-color: var(--accent-line); background-color: var(--surface); color: var(--accent);">
+                    <i data-lucide="zap" style="width: 16px; height: 16px;"></i> Personal Carbon Intelligence
+                </span>
+                <h1 class="hero-title font-bold tracking-tight text-gradient">
+                    Understand your footprint.<br>Then actually shrink it.
+                </h1>
+                <p class="mx-auto max-w-2xl text-xl text-fg-muted mb-8" style="line-height: 1.6;">
+                    EcoTrace turns your everyday choices into a clear, measured picture — and gives you specific, data-grounded ways to do better.
+                </p>
+                <div class="flex flex-col sm-flex-row items-center justify-center gap-4">
+                    <a href="app.html" class="btn-primary" style="height: 3.5rem; padding: 0 2rem; font-size: 1.1rem;">
+                        Start tracking <i data-lucide="arrow-right" style="width: 20px; height: 20px;"></i>
+                    </a>
+                    <a href="methodology.html" class="btn-secondary" style="height: 3.5rem; padding: 0 2rem; font-size: 1.1rem;">
+                        How it works
+                    </a>
+                </div>
+
+                <!-- Feature Icons -->
+                <div class="grid features-grid gap-4 mt-14">
+                    <div class="card text-center flex-col items-center justify-center">
+                        <div class="icon-box icon-box-large mb-3 mx-auto" style="background: var(--surface-2); border: 1px solid var(--border-strong);">
+                            <i data-lucide="car" style="color: var(--accent); width: 24px; height: 24px;"></i>
+                        </div>
+                        <p class="font-semibold text-fg text-lg">Transport</p>
+                        <p class="text-sm text-fg-subtle mt-1">Cars, transit, flights</p>
+                    </div>
+                    <div class="card text-center flex-col items-center justify-center">
+                        <div class="icon-box icon-box-large mb-3 mx-auto" style="background: var(--surface-2); border: 1px solid var(--border-strong);">
+                            <i data-lucide="zap" style="color: var(--accent); width: 24px; height: 24px;"></i>
+                        </div>
+                        <p class="font-semibold text-fg text-lg">Home Energy</p>
+                        <p class="text-sm text-fg-subtle mt-1">Electricity & heating</p>
+                    </div>
+                    <div class="card text-center flex-col items-center justify-center">
+                        <div class="icon-box icon-box-large mb-3 mx-auto" style="background: var(--surface-2); border: 1px solid var(--border-strong);">
+                            <i data-lucide="salad" style="color: var(--accent); width: 24px; height: 24px;"></i>
+                        </div>
+                        <p class="font-semibold text-fg text-lg">Diet</p>
+                        <p class="text-sm text-fg-subtle mt-1">Meat to plant-based</p>
+                    </div>
+                    <div class="card text-center flex-col items-center justify-center">
+                        <div class="icon-box icon-box-large mb-3 mx-auto" style="background: var(--surface-2); border: 1px solid var(--border-strong);">
+                            <i data-lucide="shopping-bag" style="color: var(--accent); width: 24px; height: 24px;"></i>
+                        </div>
+                        <p class="font-semibold text-fg text-lg">Shopping</p>
+                        <p class="text-sm text-fg-subtle mt-1">Goods & services</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="border-b" style="background: rgba(10, 11, 15, 0.5); padding: 4rem 1rem;">
+            <div class="mx-auto max-w-5xl grid stats-grid text-center gap-8">
+                <div>
+                    <p class="text-5xl font-bold text-gradient mb-2">14</p>
+                    <p class="text-fg-muted font-medium">Documented emission factors</p>
+                </div>
+                <div>
+                    <p class="text-5xl font-bold text-gradient mb-2">10.96 kg</p>
+                    <p class="text-fg-muted font-medium">Global daily avg context</p>
+                </div>
+                <div>
+                    <p class="text-5xl font-bold text-gradient mb-2">100%</p>
+                    <p class="text-fg-muted font-medium">Computed locally in browser</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details Section -->
+        <section class="mx-auto max-w-6xl px-4 py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold tracking-tight mb-4">Built to be trusted.</h2>
+                <p class="text-xl text-fg-muted max-w-2xl mx-auto">Deterministic intelligence wrapped in a stunning interface.</p>
+            </div>
+            
+            <div class="grid details-grid gap-6">
+                <div class="card p-8 flex-col gap-4">
+                    <span class="icon-box icon-box-large"><i data-lucide="chart-pie"></i></span>
+                    <h3 class="text-2xl font-bold text-fg">Precise Breakdown</h3>
+                    <p class="text-fg-muted text-lg">Every activity is converted to CO2e using documented emission factors, then elegantly visualized by category.</p>
+                </div>
+                <div class="card p-8 flex-col gap-4">
+                    <span class="icon-box icon-box-large"><i data-lucide="target"></i></span>
+                    <h3 class="text-2xl font-bold text-fg">Actionable Guidance</h3>
+                    <p class="text-fg-muted text-lg">A deterministic engine analyzes your data to rank the highest-impact lifestyle changes.</p>
+                </div>
+                <div class="card p-8 flex-col gap-4">
+                    <span class="icon-box icon-box-large"><i data-lucide="bot"></i></span>
+                    <h3 class="text-2xl font-bold text-fg">Smart Assistant</h3>
+                    <p class="text-fg-muted text-lg">Ask questions in plain language. The assistant answers dynamically using your real logged footprint.</p>
+                </div>
+                <div class="card p-8 flex-col gap-4">
+                    <span class="icon-box icon-box-large"><i data-lucide="lock"></i></span>
+                    <h3 class="text-2xl font-bold text-fg">Private by Default</h3>
+                    <p class="text-fg-muted text-lg">Your activity log lives exclusively in your browser. No accounts, no servers, no tracking.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="mx-auto max-w-4xl px-4 py-20 text-center">
+            <div class="card flex-col items-center justify-center gap-6" style="padding: 6rem 2rem; background: linear-gradient(to bottom, rgba(30,30,45,0.8), rgba(20,20,30,0.8));">
+                <h2 class="text-4xl font-bold text-fg">Your first insight is one log away.</h2>
+                <p class="text-xl text-fg-muted max-w-xl">No sign-up required. Start logging now and watch your personal footprint take shape.</p>
+                <a href="app.html" class="btn-primary mt-4" style="height: 3.5rem; padding: 0 2rem; font-size: 1.1rem;">
+                    Launch the App <i data-lucide="rocket" style="width:20px; height:20px;"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t" style="background: rgba(10, 11, 15, 0.8); padding: 3rem 1rem;">
+        <div class="mx-auto max-w-6xl flex flex-col md-flex-row items-center justify-between gap-6 border-b pb-8" style="border-color: var(--border);">
+            <a href="index.html" class="flex items-center gap-2 font-bold text-xl text-fg">
+                <span class="icon-box icon-box-small" aria-hidden="true" style="background: var(--gradient-text); color: #000; border: none;">
+                    <i data-lucide="leaf" style="width: 18px; height: 18px;"></i>
+                </span>
+                EcoTrace
+            </a>
+            <nav class="flex gap-6">
+                <a href="methodology.html" class="text-fg-muted hover:text-fg transition-colors">Methodology</a>
+                <a href="about.html" class="text-fg-muted hover:text-fg transition-colors">About</a>
+                <a href="app.html" class="text-fg-muted hover:text-fg transition-colors font-medium text-accent">Open App</a>
+            </nav>
+        </div>
+        <div class="mx-auto max-w-6xl mt-8 text-center text-sm text-fg-subtle">
+            EcoTrace provides educational estimates using public emission factors. Your data is stored locally in your browser and never leaves your device.
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

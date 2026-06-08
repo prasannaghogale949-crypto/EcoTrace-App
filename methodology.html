@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methodology — EcoTrace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen flex-col">
+    <!-- Header -->
+    <header class="glass-header">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+            <a href="index.html" class="inline-flex items-center gap-2 font-semibold">
+                <span class="icon-box icon-box-small" aria-hidden="true">
+                    <i data-lucide="leaf"></i>
+                </span>
+                <span class="text-fg">EcoTrace</span>
+            </a>
+            <nav class="hidden items-center gap-1" style="display: flex;">
+                <a class="px-3 py-2 text-sm text-fg transition-colors font-medium" style="border-radius: var(--r-md); background: var(--surface-2);" href="methodology.html">Methodology</a>
+                <a class="px-3 py-2 text-sm text-fg-muted hover:text-fg font-medium" style="border-radius: var(--r-md);" href="about.html">About</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" class="text-fg-muted" style="padding: 0.5rem; border-radius: var(--r-md); border: 1px solid var(--border);">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+                <a href="app.html" class="btn-primary btn-sm">Open app</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 px-4 py-20 mx-auto w-full max-w-3xl">
+        <h1 class="text-4xl font-bold tracking-tight mb-8">Methodology</h1>
+        
+        <div class="card flex-col gap-4">
+            <h2 class="text-2xl font-bold">How we calculate your footprint</h2>
+            <p class="text-fg-muted">EcoTrace relies on publicly documented emission factors provided by environmental agencies (such as the EPA and IPCC). We convert your activities into a standard metric: kilograms of carbon dioxide equivalent (kg CO2e).</p>
+            
+            <h3 class="text-xl font-bold mt-4">Data Sources</h3>
+            <ul style="padding-left: 1.5rem; color: var(--fg-muted);">
+                <li><strong>Transport:</strong> Estimates are based on average vehicle efficiency and flight distance factors.</li>
+                <li><strong>Home Energy:</strong> Based on the average carbon intensity of the power grid.</li>
+                <li><strong>Diet:</strong> Uses lifecycle assessments of various food products.</li>
+                <li><strong>Shopping:</strong> Generalized emission factors for common consumer goods.</li>
+            </ul>
+
+            <div style="background: var(--accent-subtle); border-left: 4px solid var(--accent); padding: 1rem; border-radius: var(--r-sm); margin-top: 1rem;">
+                <p class="text-sm"><strong>Disclaimer:</strong> The numbers provided are educational estimates and should not be used for regulatory carbon accounting or official offsets.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

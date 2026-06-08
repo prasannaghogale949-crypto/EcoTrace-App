@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — EcoTrace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .page-header {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chat-container {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .chat-bubble {
+            max-width: 80%;
+            padding: 1rem;
+            border-radius: var(--r-xl);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .chat-bubble.ai {
+            background: var(--surface-2);
+            color: var(--fg);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+            border: 1px solid var(--border);
+        }
+        .chat-bubble.user {
+            background: var(--gradient-text);
+            color: #000;
+            font-weight: 500;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+        .floating-nav {
+            pointer-events: auto;
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-strong);
+            border-radius: 100px;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            gap: 1rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px var(--accent-subtle);
+        }
+        .nav-btn {
+            padding: 0.875rem 1.5rem;
+            border-radius: 100px;
+            color: var(--fg-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            color: var(--fg);
+            background: var(--surface-2);
+        }
+        .nav-btn.active {
+            background: var(--gradient-text);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent-subtle);
+            transform: scale(1.05);
+        }
+        .suggestion-chips {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            color: var(--fg-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chip:hover {
+            border-color: var(--accent);
+            color: var(--fg);
+            background: var(--surface-2);
+        }
+        .chat-input-area {
+            padding: 1rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Navigation -->
+    <div class="floating-nav-wrapper">
+        <nav class="floating-nav">
+            <button class="nav-btn active" data-target="dashboard">
+                <i data-lucide="layout-dashboard" style="width: 18px;"></i> <span class="hidden sm:inline">Dashboard</span>
+            </button>
+            <button class="nav-btn" data-target="log">
+                <i data-lucide="plus-circle" style="width: 18px;"></i> <span class="hidden sm:inline">Log</span>
+            </button>
+            <button class="nav-btn" data-target="insights">
+                <i data-lucide="lightbulb" style="width: 18px;"></i> <span class="hidden sm:inline">Insights</span>
+            </button>
+            <button class="nav-btn" data-target="assistant">
+                <i data-lucide="sparkles" style="width: 18px;"></i> <span class="hidden sm:inline">Assistant</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="mx-auto w-full max-w-6xl px-4 pb-32">
+        
+        <!-- DASHBOARD VIEW -->
+        <section id="dashboard" class="spa-section active">
+            <header class="page-header">
+                <h1 class="text-4xl font-bold tracking-tight text-gradient mb-2">Your footprint at a glance</h1>
+                <p class="text-fg-muted">A live view of your logged emissions.</p>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Summary Cards -->
+                <div class="card flex-col justify-between">
+                    <p class="text-sm font-medium text-fg-muted mb-2">Total logged</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-4xl font-bold" id="dash-total">0.0</span>
+                        <span class="text-lg text-accent pb-1">kg CO2e</span>
+                    </div>
+                </div>
+
+                <div class="card flex-col justify-between">
+                    <p class="text-sm font-medium text-fg-muted mb-2">Daily average</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-4xl font-bold" id="dash-avg">0.0</span>
+                        <span class="text-lg text-accent pb-1">kg/day</span>
+                    </div>
+                </div>
+
+                <div class="card flex-col justify-between">
+                    <p class="text-sm font-medium text-fg-muted mb-2">Sustainable target</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-4xl font-bold">15</span>
+                        <span class="text-lg text-accent pb-1">kg/day</span>
+                    </div>
+                </div>
+
+                <!-- Goal Progress -->
+                <div class="card flex items-center justify-center flex-col gap-4">
+                    <p class="text-sm font-medium text-fg-muted w-full text-left">Goal progress</p>
+                    <div class="circle-progress" id="dash-progress-circle" style="--p: 0%;">
+                        <span class="value" id="dash-progress-text">0%</span>
+                    </div>
+                    <p class="text-xs text-fg-subtle">of daily target used</p>
+                </div>
+
+                <!-- By Category -->
+                <div class="card" style="grid-column: span 2;">
+                    <p class="text-sm font-medium text-fg-muted mb-4">By category</p>
+                    <div class="flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="car" class="text-accent" style="width:20px;"></i>
+                            <div class="progress-bg"><div class="progress-fill" id="cat-transport" style="width:0%"></div></div>
+                            <span class="text-xs w-16 text-right" id="val-transport">0%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="zap" class="text-accent" style="width:20px;"></i>
+                            <div class="progress-bg"><div class="progress-fill" id="cat-energy" style="width:0%"></div></div>
+                            <span class="text-xs w-16 text-right" id="val-energy">0%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="salad" class="text-accent" style="width:20px;"></i>
+                            <div class="progress-bg"><div class="progress-fill" id="cat-diet" style="width:0%"></div></div>
+                            <span class="text-xs w-16 text-right" id="val-diet">0%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="shopping-bag" class="text-accent" style="width:20px;"></i>
+                            <div class="progress-bg"><div class="progress-fill" id="cat-shopping" style="width:0%"></div></div>
+                            <span class="text-xs w-16 text-right" id="val-shopping">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card" style="grid-column: 1 / -1;">
+                    <p class="text-sm font-medium text-fg-muted mb-4">Recent activity</p>
+                    <div id="recent-logs" class="flex-col gap-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOG ACTIVITY VIEW -->
+        <section id="log" class="spa-section">
+            <header class="page-header" style="padding: 6rem 2rem 3rem;">
+                <h1 class="text-5xl font-bold tracking-tight text-gradient mb-4">Log an activity</h1>
+                <p class="text-xl text-fg-muted max-w-2xl mx-auto">Keep track of your emissions to get better insights. Select a category below.</p>
+            </header>
+
+            <div class="mx-auto max-w-2xl card mt-4 mb-16" style="padding: 3rem;">
+                <form id="log-form" class="flex-col gap-8">
+                    <div>
+                        <label for="category" class="text-lg mb-2 block">What did you do?</label>
+                        <select id="category" required>
+                            <option value="transport">Transport (Driving, Transit, Flight)</option>
+                            <option value="energy">Home Energy (Electricity, Gas)</option>
+                            <option value="diet">Diet (Meals, Groceries)</option>
+                            <option value="shopping">Shopping (Goods, Electronics)</option>
+                        </select>
+                    </div>
+
+                    <!-- Dynamic Fields Container -->
+                    <div id="dynamic-fields" class="flex-col gap-6">
+                        <!-- Transport Fields (Default) -->
+                        <div id="fields-transport" class="dynamic-group">
+                            <div>
+                                <label for="transport-mode">Mode of Transport</label>
+                                <select id="transport-mode">
+                                    <option value="car-gas">Car (Gasoline)</option>
+                                    <option value="car-ev">Car (Electric)</option>
+                                    <option value="bus">Bus / Transit</option>
+                                    <option value="train">Train / Subway</option>
+                                    <option value="flight-short">Flight (Short Haul)</option>
+                                    <option value="flight-long">Flight (Long Haul)</option>
+                                </select>
+                            </div>
+                            <div class="mt-4" id="transport-distance-container">
+                                <label for="transport-distance">Distance (miles)</label>
+                                <input type="number" id="transport-distance" step="0.1" min="0" placeholder="e.g., 20">
+                            </div>
+                        </div>
+
+                        <!-- Energy Fields -->
+                        <div id="fields-energy" class="dynamic-group" style="display: none;">
+                            <div>
+                                <label for="energy-type">Energy Type</label>
+                                <select id="energy-type">
+                                    <option value="electricity">Electricity (kWh)</option>
+                                    <option value="gas">Natural Gas (Therms)</option>
+                                </select>
+                            </div>
+                            <div class="mt-4">
+                                <label for="energy-amount">Amount Used</label>
+                                <input type="number" id="energy-amount" step="0.1" min="0" placeholder="e.g., 50">
+                            </div>
+                        </div>
+
+                        <!-- Diet Fields -->
+                        <div id="fields-diet" class="dynamic-group" style="display: none;">
+                            <div>
+                                <label for="diet-type">Meal Type</label>
+                                <select id="diet-type">
+                                    <option value="beef">Beef/Lamb-heavy meal</option>
+                                    <option value="poultry">Chicken/Pork/Fish meal</option>
+                                    <option value="vegetarian">Vegetarian meal</option>
+                                    <option value="vegan">Vegan meal</option>
+                                </select>
+                            </div>
+                            <div class="mt-4">
+                                <label for="diet-amount">Number of Meals</label>
+                                <input type="number" id="diet-amount" step="1" min="1" value="1">
+                            </div>
+                        </div>
+
+                        <!-- Shopping Fields -->
+                        <div id="fields-shopping" class="dynamic-group" style="display: none;">
+                            <div>
+                                <label for="shopping-type">Item Category</label>
+                                <select id="shopping-type">
+                                    <option value="clothes">Clothing & Apparel</option>
+                                    <option value="electronics">Electronics & Gadgets</option>
+                                    <option value="furniture">Furniture</option>
+                                </select>
+                            </div>
+                            <div class="mt-4">
+                                <label for="shopping-amount">Amount Spent ($)</label>
+                                <input type="number" id="shopping-amount" step="1" min="0" placeholder="e.g., 100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Output Display -->
+                    <div class="card bg-surface mt-2" style="padding: 1rem; border-color: var(--accent-line);">
+                        <p class="text-sm text-fg-muted mb-1">Estimated Emission</p>
+                        <div class="flex items-end gap-2">
+                            <span class="text-3xl font-bold text-accent" id="live-calc-co2e">0.0</span>
+                            <span class="text-sm pb-1">kg CO2e</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full mt-2" style="height: 3.5rem;">Save Activity</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- INSIGHTS VIEW -->
+        <section id="insights" class="spa-section">
+            <header class="page-header">
+                <h1 class="text-4xl font-bold tracking-tight text-gradient mb-2">Personalized guidance</h1>
+                <p class="text-fg-muted">Every recommendation is computed from your real data.</p>
+            </header>
+
+            <div class="mx-auto max-w-4xl flex-col gap-8">
+                <!-- Where you stand -->
+                <div class="card">
+                    <h3 class="text-lg font-bold mb-6">Where you stand</h3>
+                    <div class="flex-col gap-4">
+                        <div class="flex justify-between items-center border-b pb-4" style="border-color: var(--border);">
+                            <div>
+                                <p class="text-sm text-fg-muted">Your daily average</p>
+                                <p class="text-xl font-bold" id="insights-avg">0 kg CO2e</p>
+                            </div>
+                            <span class="text-xs font-medium" style="color: var(--accent-secondary);" id="insights-diff-global">Vs Global</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b pb-4" style="border-color: var(--border);">
+                            <div>
+                                <p class="text-sm text-fg-muted">Global average</p>
+                                <p class="text-xl font-bold">10.96 kg/day</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-fg-muted">Sustainable target</p>
+                                <p class="text-xl font-bold">15 kg/day</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <h3 class="text-lg font-bold mt-4">Recommendations</h3>
+                <div id="recommendations-list" class="flex-col gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ASSISTANT VIEW -->
+        <section id="assistant" class="spa-section">
+            <header class="page-header" style="padding-bottom: 1rem;">
+                <h1 class="text-4xl font-bold tracking-tight text-gradient mb-2">Assistant</h1>
+                <p class="text-fg-muted">Ask anything — answers are grounded in your real logged data.</p>
+            </header>
+
+            <div class="mx-auto max-w-3xl card p-0 overflow-hidden chat-container">
+                <div class="suggestion-chips" id="suggestion-chips">
+                    <div class="chip">What's driving my emissions the most?</div>
+                    <div class="chip">Give me three concrete ways to cut my footprint.</div>
+                    <div class="chip">Am I on track for a sustainable lifestyle?</div>
+                    <div class="chip">How much could diet changes save me?</div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-bubble ai">
+                        Hi! I'm your EcoTrace assistant. How can I help you today?
+                    </div>
+                </div>
+                
+                <form class="chat-input-area" id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Ask about your footprint..." required autocomplete="off" style="border-radius: 100px;">
+                    <button type="submit" class="btn-primary" style="width: 3.5rem; height: 3.5rem; padding: 0; border-radius: 50%;">
+                        <i data-lucide="arrow-up" style="width:20px; height:20px;"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
